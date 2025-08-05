@@ -1,0 +1,301 @@
+{
+  "name": "Save Images",
+  "nodes": [
+    {
+      "parameters": {
+        "workflowInputs": {
+          "values": [
+            {
+              "name": "images",
+              "type": "array"
+            },
+            {
+              "name": "topic"
+            },
+            {
+              "name": "metaphor"
+            },
+            {
+              "name": "imageSizes",
+              "type": "array"
+            }
+          ]
+        }
+      },
+      "type": "n8n-nodes-base.executeWorkflowTrigger",
+      "typeVersion": 1.1,
+      "position": [
+        0,
+        0
+      ],
+      "id": "e6847b2f-46be-4114-8600-049eaed93720",
+      "name": "When Executed by Another Workflow"
+    },
+    {
+      "parameters": {
+        "url": "={{ $json.imageURL }}",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        640,
+        48
+      ],
+      "id": "6dc17b2b-b8a5-46e9-8b65-c59add589d2f",
+      "name": "Retrieve Image data",
+      "retryOnFail": true,
+      "waitBetweenTries": 5000
+    },
+    {
+      "parameters": {
+        "jsCode": "//filename indicates topic, metaphor, size\nconst filename = $('When Executed by Another Workflow').first().json.topic + '-' + $('When Executed by Another Workflow').first().json.metaphor + '-';\nconst taskId = $input.first().json.taskUUID;\nconst size = $('When Executed by Another Workflow').first().json.imageSizes.filter((id) => id.id === taskId)[0].name;\n$input.first().json.filename = filename + size + $input.first().json.imageUUID;\nreturn $input.all();"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        832,
+        48
+      ],
+      "id": "2f78705d-af4a-4fcf-99e7-d2fe21beb4ae",
+      "name": "Create Filename"
+    },
+    {
+      "parameters": {
+        "operation": "write",
+        "fileName": "={{ '/home/images/' + $json.filename + '.png' }}",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.readWriteFile",
+      "typeVersion": 1,
+      "position": [
+        1056,
+        80
+      ],
+      "id": "3bc06ef6-446b-4777-81c2-a4db116cc89a",
+      "name": "Save Image",
+      "retryOnFail": false
+    },
+    {
+      "parameters": {
+        "options": {}
+      },
+      "type": "n8n-nodes-base.splitInBatches",
+      "typeVersion": 3,
+      "position": [
+        416,
+        0
+      ],
+      "id": "9a561ac0-a2ca-4ff4-89c4-4039a7281276",
+      "name": "Loop Over Images"
+    },
+    {
+      "parameters": {
+        "fieldToSplitOut": "images",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.splitOut",
+      "typeVersion": 1,
+      "position": [
+        208,
+        0
+      ],
+      "id": "85832a7e-d8cf-4ba4-be96-32ce0d7d3732",
+      "name": "Split Out"
+    }
+  ],
+  "pinData": {
+    "When Executed by Another Workflow": [
+      {
+        "json": {
+          "images": [
+            {
+              "taskType": "imageInference",
+              "imageUUID": "8c56d308-bebb-4cc3-9383-2435d0b2251b",
+              "taskUUID": "5ce7ea10-384f-485b-a934-585508ad7e6c",
+              "seed": 15040211,
+              "imageURL": "https://im.runware.ai/image/ws/2/ii/8c56d308-bebb-4cc3-9383-2435d0b2251b.png"
+            },
+            {
+              "taskType": "imageInference",
+              "imageUUID": "d432b733-9d24-4fa7-8b08-d21eb0b93440",
+              "taskUUID": "5ce7ea10-384f-485b-a934-585508ad7e6c",
+              "seed": 15040212,
+              "imageURL": "https://im.runware.ai/image/ws/2/ii/d432b733-9d24-4fa7-8b08-d21eb0b93440.png"
+            },
+            {
+              "taskType": "imageInference",
+              "imageUUID": "b1a8cadb-5be9-42ed-a20e-ee75a74bf657",
+              "taskUUID": "942f7efd-e196-422d-8665-b718e4b5e7b1",
+              "seed": 1202202652,
+              "imageURL": "https://im.runware.ai/image/ws/2/ii/b1a8cadb-5be9-42ed-a20e-ee75a74bf657.png"
+            },
+            {
+              "taskType": "imageInference",
+              "imageUUID": "1f6fe50b-0665-4c4a-b067-05a782dca8d9",
+              "taskUUID": "942f7efd-e196-422d-8665-b718e4b5e7b1",
+              "seed": 1202202653,
+              "imageURL": "https://im.runware.ai/image/ws/2/ii/1f6fe50b-0665-4c4a-b067-05a782dca8d9.png"
+            },
+            {
+              "taskType": "imageInference",
+              "imageUUID": "6a19e7f9-7e85-4d8d-b34e-7a9fd69ffd4e",
+              "taskUUID": "942f7efd-e196-422d-8665-b718e4b5e7b1",
+              "seed": 1202202654,
+              "imageURL": "https://im.runware.ai/image/ws/2/ii/6a19e7f9-7e85-4d8d-b34e-7a9fd69ffd4e.png"
+            },
+            {
+              "taskType": "imageInference",
+              "imageUUID": "3852bbd2-4914-441d-9a8e-f6adb17942d5",
+              "taskUUID": "54a847b7-56d6-40f8-b45d-6d2f2c3ad060",
+              "seed": 3999034040,
+              "imageURL": "https://im.runware.ai/image/ws/2/ii/3852bbd2-4914-441d-9a8e-f6adb17942d5.png"
+            },
+            {
+              "taskType": "imageInference",
+              "imageUUID": "f4d8986a-1171-4af2-ab7d-cf72f221427e",
+              "taskUUID": "5ce7ea10-384f-485b-a934-585508ad7e6c",
+              "seed": 15040210,
+              "imageURL": "https://im.runware.ai/image/ws/2/ii/f4d8986a-1171-4af2-ab7d-cf72f221427e.png"
+            },
+            {
+              "taskType": "imageInference",
+              "imageUUID": "484ce80c-74b5-405d-8d9b-473cc2d50bc9",
+              "taskUUID": "54a847b7-56d6-40f8-b45d-6d2f2c3ad060",
+              "seed": 3999034039,
+              "imageURL": "https://im.runware.ai/image/ws/2/ii/484ce80c-74b5-405d-8d9b-473cc2d50bc9.png"
+            },
+            {
+              "taskType": "imageInference",
+              "imageUUID": "645e54e3-bf3d-4ca8-851c-5826d9ccd620",
+              "taskUUID": "a16c61a1-c043-4a84-9779-ca61992ff4b4",
+              "seed": 2789838070,
+              "imageURL": "https://im.runware.ai/image/ws/2/ii/645e54e3-bf3d-4ca8-851c-5826d9ccd620.png"
+            },
+            {
+              "taskType": "imageInference",
+              "imageUUID": "ce4ac91a-a212-4e7d-bbcf-e9f842d46a2b",
+              "taskUUID": "a16c61a1-c043-4a84-9779-ca61992ff4b4",
+              "seed": 2789838069,
+              "imageURL": "https://im.runware.ai/image/ws/2/ii/ce4ac91a-a212-4e7d-bbcf-e9f842d46a2b.png"
+            },
+            {
+              "taskType": "imageInference",
+              "imageUUID": "376cf277-e860-4bc0-8af5-d4807f503887",
+              "taskUUID": "a16c61a1-c043-4a84-9779-ca61992ff4b4",
+              "seed": 2789838071,
+              "imageURL": "https://im.runware.ai/image/ws/2/ii/376cf277-e860-4bc0-8af5-d4807f503887.png"
+            },
+            {
+              "taskType": "imageInference",
+              "imageUUID": "9d449b71-41e8-4f80-bac6-a96fa5de7431",
+              "taskUUID": "54a847b7-56d6-40f8-b45d-6d2f2c3ad060",
+              "seed": 3999034041,
+              "imageURL": "https://im.runware.ai/image/ws/2/ii/9d449b71-41e8-4f80-bac6-a96fa5de7431.png"
+            }
+          ],
+          "topic": "Serverless Architecture and its Impact on Full Stack Development",
+          "metaphor": "neural network grid",
+          "imageSizes": [
+            {
+              "name": "card",
+              "id": "5ce7ea10-384f-485b-a934-585508ad7e6c"
+            },
+            {
+              "name": "banner",
+              "id": "54a847b7-56d6-40f8-b45d-6d2f2c3ad060"
+            },
+            {
+              "name": "splash",
+              "id": "a16c61a1-c043-4a84-9779-ca61992ff4b4"
+            },
+            {
+              "name": "background",
+              "id": "942f7efd-e196-422d-8665-b718e4b5e7b1"
+            }
+          ]
+        }
+      }
+    ]
+  },
+  "connections": {
+    "When Executed by Another Workflow": {
+      "main": [
+        [
+          {
+            "node": "Split Out",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Retrieve Image data": {
+      "main": [
+        [
+          {
+            "node": "Create Filename",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Create Filename": {
+      "main": [
+        [
+          {
+            "node": "Save Image",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Save Image": {
+      "main": [
+        [
+          {
+            "node": "Loop Over Images",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Loop Over Images": {
+      "main": [
+        [],
+        [
+          {
+            "node": "Retrieve Image data",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Split Out": {
+      "main": [
+        [
+          {
+            "node": "Loop Over Images",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "versionId": "2abfcf8b-f9f8-4261-ac63-8e29ebb0b0ab",
+  "meta": {
+    "templateCredsSetupCompleted": true,
+    "instanceId": "a772c2a5e6d2026c3989736fcda24214848f5b90f89411ac194072e994cab1a9"
+  },
+  "id": "jdpn1GK8luK1wOCC",
+  "tags": []
+}
